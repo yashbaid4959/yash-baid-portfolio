@@ -62,9 +62,26 @@ function motion(){
   // Case-study pages use vertical scroll reveals rather than the homepage's horizontal story track.
   const casePage=document.querySelector('.case-page');
   if(casePage){
+   // Keep case-study copy visible even when iOS restores a page mid-scroll.
    gsap.utils.toArray('.case-page > .section-kicker,.case-page > .eyebrow,.case-page > h1,.case-page > .sub-lead,.case-page > .case-visual,.case-page > section,.case-page > .sub-note,.case-page > .case-navigation').forEach((el,i)=>{
-    gsap.from(el,{y:38,opacity:0,duration:.85,delay:(i%3)*.05,ease:'power3.out',clearProps:'transform',scrollTrigger:{trigger:el,start:'top 86%',toggleActions:'play none none reverse'}});
+    gsap.fromTo(el,{y:26},{y:0,duration:.8,delay:(i%3)*.045,ease:'power3.out',clearProps:'transform',scrollTrigger:{trigger:el,start:'top 88%',once:true}});
    });
+   gsap.utils.toArray('.case-page section').forEach(section=>{
+    const label=section.querySelector('small'),heading=section.querySelector('h2'),paragraphs=section.querySelectorAll('p');
+    if(label)gsap.fromTo(label,{x:-22,opacity:.45},{x:0,opacity:1,duration:.65,ease:'power2.out',scrollTrigger:{trigger:section,start:'top 82%',once:true}});
+    if(heading)gsap.fromTo(heading,{y:24,clipPath:'inset(0 0 35% 0)'},{y:0,clipPath:'inset(0 0 0% 0)',duration:.9,ease:'power3.out',scrollTrigger:{trigger:heading,start:'top 84%',once:true}});
+    if(paragraphs.length)gsap.fromTo(paragraphs,{y:18},{y:0,stagger:.12,duration:.7,ease:'power2.out',scrollTrigger:{trigger:paragraphs[0],start:'top 88%',once:true}});
+   });
+  }
+  // Draw the career path and reveal its milestones as one connected story.
+  const career=document.querySelector('.career-growth');
+  if(career){
+   const path=career.querySelector('.growth-track'),arrow=career.querySelector('.growth-arrow');
+   [path,arrow].filter(Boolean).forEach(el=>{
+    const length=el.getTotalLength();
+    gsap.fromTo(el,{strokeDasharray:length,strokeDashoffset:length},{strokeDashoffset:0,ease:'none',scrollTrigger:{trigger:career,start:'top 78%',end:'bottom 58%',scrub:.8}});
+   });
+   gsap.fromTo(career.querySelectorAll('.career-growth-stops article'),{y:34,autoAlpha:.55},{y:0,autoAlpha:1,stagger:.18,duration:.8,ease:'power3.out',scrollTrigger:{trigger:career,start:'top 76%',once:true}});
   }
   document.querySelectorAll('.industry-card').forEach(el=>{
    el.addEventListener('click',()=>{
