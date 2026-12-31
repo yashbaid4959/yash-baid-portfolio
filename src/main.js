@@ -31,6 +31,13 @@ async function motion(){
   gsap.utils.toArray('.career-growth-stops article,.industry-card,.market-card,.case-card,.leadership-detail-grid article,.leadership-stat,.tool,.education-records article,.contact-layout').forEach((el,i)=>{
    gsap.from(el,{y:42,opacity:0,duration:.8,delay:(i%4)*.06,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 88%'}});
   });
+  // Case-study pages use vertical scroll reveals rather than the homepage's horizontal story track.
+  const casePage=document.querySelector('.case-page');
+  if(casePage){
+   gsap.utils.toArray('.case-page > .section-kicker,.case-page > .eyebrow,.case-page > h1,.case-page > .sub-lead,.case-page > .case-visual,.case-page > section,.case-page > .sub-note,.case-page > .case-navigation').forEach((el,i)=>{
+    gsap.from(el,{y:38,opacity:0,duration:.85,delay:(i%3)*.05,ease:'power3.out',clearProps:'transform',scrollTrigger:{trigger:el,start:'top 86%',toggleActions:'play none none reverse'}});
+   });
+  }
   document.querySelectorAll('.industry-card').forEach(el=>{
    el.addEventListener('click',()=>{
     document.querySelectorAll('.industry-card').forEach(card=>card.classList.toggle('is-active',card===el));
