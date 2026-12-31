@@ -109,7 +109,7 @@ async function createWorld(canvas, gsap, THREE) {
       .to(world.position,{x:1.15,y:-.5,z:-1.1,ease:'none'},0)
       .to(camera.position,{x:-.55,y:.25,z:10.1,ease:'none'},0);
     pieces.forEach((p,i)=>{
-      const at:.0|number = .08+i*.105;
+      const at=.08+i*.105;
       tl.to(p.mesh.position,{x:p.to.x,y:p.to.y,z:p.to.z,ease:'none'},at)
         .to(p.mesh.rotation,{z:p.toRot,ease:'none'},at);
     });
