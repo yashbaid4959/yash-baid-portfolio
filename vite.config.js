@@ -16,7 +16,10 @@ export default defineConfig({
         technology: resolve(__dirname, 'technology.html'),
         commerce: resolve(__dirname, 'case-studies/commerce.html'),
         measurement: resolve(__dirname, 'case-studies/measurement.html'),
-        retailGrowth: resolve(__dirname, 'case-studies/retail-growth.html')
+        retailGrowth: resolve(__dirname, 'case-studies/retail-growth.html'),
+        premiumDemand: resolve(__dirname, 'case-studies/premium-demand.html'),
+        performanceRecovery: resolve(__dirname, 'case-studies/performance-recovery.html'),
+        contact: resolve(__dirname, 'contact.html')
       }
     }
   }
