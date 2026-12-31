@@ -67,3 +67,5 @@
 .project-row:hover .project-art:after{transform:translateY(4px) rotate(-5deg)}
 @media(max-width:760px){.project-row{padding:25px 0}.project-row:hover{padding-left:0;padding-right:0}.project-art{height:185px}}
 @media(prefers-reduced-motion:reduce){.project-row,.project-art:before,.project-art:after{transition:none!important}}
+
+.skip-link:focus{left:var(--g);top:12px}
