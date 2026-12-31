@@ -47,3 +47,8 @@
 .outcome-grid strong{font-family:var(--serif);font-size:clamp(38px,5vw,62px);font-weight:500;line-height:1;color:var(--color-olive)}
 .outcome-grid span{font-size:10px;line-height:1.6;letter-spacing:.04em;color:rgba(40,40,40,.72)}
 @media(max-width:760px){.outcome-grid{gap:10px}.outcome-grid div{padding:18px 14px}.outcome-grid span{font-size:9px}}
+
+:where(a,button,[tabindex]):focus-visible{outline:2px solid var(--color-antique-gold);outline-offset:5px}
+.menu-toggle{cursor:pointer;min-width:44px;min-height:44px;display:none;align-items:center;justify-content:center}
+.menu-toggle:focus-visible{outline-color:var(--color-antique-gold)}
+@media(max-width:760px){.menu-toggle{display:inline-flex}.site-header.nav-open nav{z-index:25}.site-header.nav-open nav a{padding:9px 0;font-size:11px}.sub-header>a:focus-visible{outline-offset:4px}}
