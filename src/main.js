@@ -10,6 +10,23 @@ menu?.addEventListener('click', () => {
   menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
 });
 
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && header?.classList.contains('nav-open')) {
+    header.classList.remove('nav-open');
+    menu?.setAttribute('aria-expanded', 'false');
+    menu?.setAttribute('aria-label', 'Open navigation');
+    menu?.focus();
+  }
+});
+
+document.addEventListener('click', event => {
+  if (header?.classList.contains('nav-open') && !header.contains(event.target)) {
+    header.classList.remove('nav-open');
+    menu?.setAttribute('aria-expanded', 'false');
+    menu?.setAttribute('aria-label', 'Open navigation');
+  }
+});
+
 header?.querySelectorAll('nav a').forEach(link => {
   link.addEventListener('click', () => {
     header.classList.remove('nav-open');
