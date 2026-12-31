@@ -16,7 +16,7 @@ async function motion(){
   gsap.from('.welcome-copy',{y:45,opacity:0,duration:1.2,ease:'power3.out'});
   
   const track=document.querySelector('.story-track');
-  if(track&&innerWidth>620){
+  if(track&&innerWidth>767){
    const dist=()=>track.scrollWidth-innerWidth;
    gsap.to(track,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'.story-section',start:'top top',end:()=>'+='+dist(),pin:true,scrub:1.25,invalidateOnRefresh:true}});
    gsap.to('.story-progress-fill',{scaleX:1,ease:'none',scrollTrigger:{trigger:'.story-section',start:'top top',end:()=>'+='+dist(),scrub:true}});
