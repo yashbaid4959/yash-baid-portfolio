@@ -41,15 +41,17 @@ async function createWorld(canvas, gsap, THREE) {
   let renderer;
   let frame = 0;
   let active = false;
+  let lastFrame = 0;
+  const compact = window.matchMedia('(max-width: 760px)').matches;
 
   try {
     renderer = new THREE.WebGLRenderer({
       canvas,
       alpha: true,
-      antialias: true,
-      powerPreference: 'high-performance'
+      antialias: !compact,
+      powerPreference: compact ? 'low-power' : 'high-performance'
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, compact ? 1 : 1.5));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.05;
@@ -163,9 +165,13 @@ async function createWorld(canvas, gsap, THREE) {
       camera.updateProjectionMatrix();
     }
 
-    function draw() {
+    function draw(timestamp = 0) {
       if (!active) return;
-      renderer.render(scene, camera);
+      const frameInterval = compact ? 1000 / 30 : 1000 / 60;
+      if (timestamp - lastFrame >= frameInterval) {
+        renderer.render(scene, camera);
+        lastFrame = timestamp;
+      }
       frame = requestAnimationFrame(draw);
     }
 
@@ -223,7 +229,7 @@ async function createWorld(canvas, gsap, THREE) {
 
 async function enhanceHomepage() {
   const canvas = document.querySelector('.hero-canvas');
-  if (!canvas) return;
+  if (!canvas || reduced) return;
 
   try {
     const [{ default: gsap }, THREE] = await Promise.all([
@@ -234,7 +240,6 @@ async function enhanceHomepage() {
     gsap.registerPlugin(ScrollTrigger);
     await createWorld(canvas, gsap, THREE);
 
-    if (reduced) return;
     gsap.from('.hero-copy', {
       y: 35, opacity: 0, duration: 1.1, ease: 'power2.out', delay: 0.12
     });
