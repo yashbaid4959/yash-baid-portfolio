@@ -28,6 +28,22 @@ function createWorld(){
   // A quiet stone plane anchors the composition.
   const plinth=new THREE.Mesh(new THREE.BoxGeometry(7.2,.12,3.2),dark);plinth.position.set(0,-2.25,-.5);group.add(plinth);
   const inner=new THREE.Mesh(new THREE.TorusGeometry(1.12,.025,8,120),gold);inner.position.set(.1,.05,.95);inner.scale.set(1.5,1.9,1);group.add(inner);
+  // Dispersed architectural fragments settle into the continuous portal as the visitor scrolls.
+  const fragments=[];
+  const fragmentMaterials=[stone,olive,gold];
+  for(let i=0;i<3;i++){
+    const arc=new THREE.Mesh(new THREE.TorusGeometry(.72+i*.12,.075,10,64,Math.PI*1.18),fragmentMaterials[i]);
+    arc.rotation.set(.2+i*.3,.4-i*.2,Math.PI*(.18+i*.22));
+    arc.position.set((i-1)*1.5,1.8-i*.8,-1.8+i*.35);
+    arc.scale.set(.9,1.25,.8);
+    group.add(arc);
+    fragments.push({mesh:arc,origin:arc.position.clone(),rotation:arc.rotation.clone()});
+  }
+  fragments.forEach((f,i)=>{
+    f.mesh.position.set(f.origin.x+(i-1)*1.65,f.origin.y+(i%2?2.1:-2.2),f.origin.z-2.6);
+    f.mesh.rotation.set(f.rotation.x+1.1,f.rotation.y-.9,f.rotation.z+1.4);
+    f.mesh.scale.setScalar(.68);
+  });
   const ambient=new THREE.AmbientLight(0xfbf8f3,1.15);scene.add(ambient);
   const key=new THREE.DirectionalLight(0xfbf8f3,3.2);key.position.set(-4,6,7);scene.add(key);
   const oliveLight=new THREE.PointLight(0x4f533f,42,18,2);oliveLight.position.set(4,1,3);scene.add(oliveLight);
@@ -43,6 +59,11 @@ function createWorld(){
    .fromTo(group.scale,{x:.82,y:.82,z:.82},{x:1.12,y:1.12,z:1.12,ease:'none'},0)
    .to(group.position,{x:1.1,y:-.45,z:-1.15,ease:'none'},.72)
    .to(camera.position,{x:-.55,y:.25,z:10.4,ease:'none'},.72);
+  fragments.forEach((fragment,i)=>{
+    timeline.to(fragment.mesh.position,{x:fragment.origin.x,y:fragment.origin.y,z:fragment.origin.z,ease:'none'},.08+i*.1);
+    timeline.to(fragment.mesh.rotation,{x:fragment.rotation.x,y:fragment.rotation.y,z:fragment.rotation.z,ease:'none'},.08+i*.1);
+    timeline.to(fragment.mesh.scale,{x:1,y:1,z:1,ease:'none'},.08+i*.1);
+  });
  }catch(error){console.warn('Architectural scene unavailable; using editorial fallback.',error);canvas.style.display='none'}
 }
 createWorld();
