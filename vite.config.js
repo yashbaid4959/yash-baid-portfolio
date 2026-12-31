@@ -9,7 +9,7 @@ export default defineConfig({
     emptyOutDir: true,
     rollupOptions: {
       input: {
-        home: resolve(__dirname, 'index.html'),
+        home: resolve(process.cwd(), 'index.html'),
         about: resolve(__dirname, 'about.html'),
         leadership: resolve(__dirname, 'leadership.html'),
         work: resolve(__dirname, 'work.html'),
