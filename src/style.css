@@ -110,7 +110,7 @@
 :root{--g:clamp(24px,7vw,128px)}
 .hero{height:max(900px,125svh);min-height:900px}
 .hero-canvas{z-index:0;pointer-events:none;opacity:.94}
-.hero:after{z-index:1;background:linear-gradient(90deg,rgba(40,40,40,.98) 0%,rgba(40,40,40,.84) 33%,rgba(40,40,40,.22) 72%,rgba(40,40,40,.06) 100%),linear-gradient(0deg,rgba(40,40,40,.95),transparent 38%,rgba(40,40,40,.25)}
+.hero:after{z-index:1;background:linear-gradient(90deg,rgba(40,40,40,.98) 0%,rgba(40,40,40,.84) 33%,rgba(40,40,40,.22) 72%,rgba(40,40,40,.06) 100%),linear-gradient(0deg,rgba(40,40,40,.95),transparent 38%,rgba(40,40,40,.25));}
 .site-header,.hero-meta,.hero-copy,.hero-proof,.hero-footer{z-index:3}
 .hero-copy{top:26%;max-width:670px}
 .hero h1{font-size:clamp(68px,9.3vw,148px);line-height:.84;letter-spacing:-.075em}
