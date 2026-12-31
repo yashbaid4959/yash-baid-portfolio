@@ -1,0 +1,22 @@
+/* Midnight Atelier — approved brand colour tokens.
+   Source: My brand kit - Yash.pdf, pages 4–6 and 15.
+   Do not add, approximate, or substitute brand colours. */
+:root {
+  --color-charcoal: #282828;
+  --color-ivory: #FBF8F3;
+  --color-olive: #4F533F;
+  --color-antique-gold: #AE9859;
+  --color-warm-pearl: #E5E0DA;
+
+  /* Semantic roles */
+  --color-background-light: var(--color-ivory);
+  --color-background-dark: var(--color-charcoal);
+  --color-background-feature: var(--color-olive);
+  --color-surface-soft: var(--color-warm-pearl);
+  --color-detail: var(--color-antique-gold);
+
+  /* Approved readable pairings */
+  --color-text-on-light: var(--color-charcoal);
+  --color-text-on-dark: var(--color-ivory);
+  --color-text-on-olive: var(--color-ivory);
+}
