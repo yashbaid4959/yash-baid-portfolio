@@ -133,32 +133,50 @@
 @media(max-width:900px){.hero-v4{min-height:700px}.hero-v4-body{grid-template-columns:.9fr 1.1fr;gap:0}.hero-v4-copy h1{font-size:clamp(68px,9.5vw,110px)}.hero-v4-art{min-height:400px}.hero-v4-number strong{font-size:clamp(62px,8vw,95px)}}
 @media(max-width:640px){.hero-v4{height:auto;min-height:100svh;max-height:none;padding:88px 22px 18px}.hero-v4-top{grid-template-columns:1fr auto;font-size:6px}.hero-v4-top>span:nth-child(2){display:none}.hero-v4-body{display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:38px 0 12px}.hero-v4-copy{padding:0}.hero-v4-kicker{font-size:7px;margin-bottom:22px}.hero-v4-copy h1{font-size:clamp(76px,18vw,112px)}.hero-v4-intro{font-size:10px;line-height:1.75;margin:22px 0 15px;max-width:360px}.hero-v4-tags{font-size:6px;gap:8px 11px;padding-top:12px}.hero-v4-cta{margin-top:15px;font-size:7px}.hero-v4-art{height:310px;min-height:310px;margin-top:0}.hero-v4-number{left:7%;top:35%}.hero-v4-number strong{font-size:clamp(62px,17vw,88px)}.hero-v4-number>span,.hero-v4-number p{font-size:6px}.hero-v4-orbit-label{font-size:6px}.label-a{right:3%;top:18%}.label-b{right:2%;bottom:23%}.label-c{right:0;top:56%}.hero-v4-art-label,.hero-v4-art-bottom{left:2%;right:2%;font-size:5px}.hero-v4-bottom{grid-template-columns:1fr auto;gap:8px;font-size:6px}.hero-v4-bottom a{justify-self:end}.hero-v4-bottom>span:last-child{display:none}}
 @media(prefers-reduced-motion:reduce){.hero-v4 *{scroll-behavior:auto!important}}
+
+/* IMMERSIVE HERO V6 — full-bleed 3D environment */
+.hero-v6{height:calc(100svh - 104px);min-height:690px;max-height:1050px;position:relative;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;padding:32px var(--g) 26px;background:#0f1b17!important;color:#f5f3ec!important;isolation:isolate}
+.hero-v6:before,.hero-v6:after{display:none!important;content:none!important}
+#growth-scene{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:0!important;opacity:.92}
+.hero-v6-atmosphere{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 68% 47%,rgba(107,143,113,.12),transparent 52%),linear-gradient(90deg,rgba(15,27,23,.94) 0%,rgba(15,27,23,.76) 36%,rgba(15,27,23,.22) 75%,rgba(15,27,23,.45) 100%),linear-gradient(0deg,#0f1b17 0%,transparent 23%,transparent 83%,rgba(15,27,23,.55) 100%)}
+.hero-v6-top,.hero-v6-content,.hero-v6-rail,.hero-v6-coordinate{position:relative;z-index:2}
+.hero-v6-top{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;font-size:8px;letter-spacing:.15em;font-weight:700;color:rgba(245,243,236,.68)}
+.hero-v6-brand{font-size:15px;letter-spacing:-.05em;color:#f5f3ec}.hero-v6-brand span{font-size:8px;color:#a9bba3;vertical-align:top;margin-left:3px}
+.hero-v6-top>span:nth-child(2){text-align:center}.hero-v6-top>span:nth-child(2) i{display:inline-block;width:5px;height:5px;border-radius:50%;background:#a9bba3;margin:0 7px 1px}.hero-v6-top>span:last-child{text-align:right}
+.hero-v6-content{width:100%;max-width:1450px;margin:auto; padding:5vh 0 2vh}
+.hero-v6-overline{display:flex;gap:40px;align-items:center;font-size:8px;letter-spacing:.16em;font-weight:800;color:#a9bba3;margin-bottom:30px}
+.hero-v6-content h1{font-size:clamp(72px,9.3vw,142px);line-height:.83;letter-spacing:-.105em;font-weight:700;margin:0;max-width:1200px;color:#f5f3ec}
+.hero-v6-line-one,.hero-v6-line-two,.hero-v6-line-three{display:block}
+.hero-v6-line-two{padding-left:8vw}
+.hero-v6-line-three{font-size:.52em;letter-spacing:-.065em;margin:24px 0 0 8.3vw;color:rgba(245,243,236,.84)}
+.hero-v6-line-three em{font-style:normal;color:#a9bba3}
+.hero-v6-bottom{display:grid;grid-template-columns:1.15fr .85fr auto;align-items:end;gap:5vw;margin:44px 0 0 8.3vw}
+.hero-v6-intro{display:flex;align-items:flex-start;gap:17px;max-width:390px}.hero-v6-rule{width:32px;height:1px;background:#a9bba3;margin-top:9px;flex:none}.hero-v6-intro p{font-size:11px;line-height:1.9;color:rgba(245,243,236,.78);margin:0}.hero-v6-intro strong{color:#f5f3ec}
+.hero-v6-achievement{display:flex;flex-direction:column;gap:6px;border-left:1px solid rgba(169,187,163,.38);padding-left:22px}.hero-v6-achievement-label{font-size:7px;letter-spacing:.15em;color:#a9bba3;font-weight:800}.hero-v6-achievement strong{font-size:clamp(45px,5.5vw,78px);line-height:.9;letter-spacing:-.095em;color:#f5f3ec}.hero-v6-achievement strong span{font-size:.55em;color:#a9bba3}.hero-v6-achievement p{font-size:7px;letter-spacing:.14em;color:rgba(245,243,236,.6);font-weight:800;margin:3px 0 0}
+.hero-v6-discover{display:flex;align-items:center;gap:18px;padding:0 0 9px;border-bottom:1px solid rgba(169,187,163,.65);font-size:8px;letter-spacing:.13em;font-weight:800;white-space:nowrap}.hero-v6-discover b{font-size:18px;color:#a9bba3;font-weight:400;transition:transform .25s}.hero-v6-discover:hover b{transform:translateY(5px)}
+.hero-v6-rail{display:flex;align-items:center;gap:14px;font-size:7px;letter-spacing:.16em;font-weight:800;color:rgba(245,243,236,.48)}.hero-v6-rail i{width:3px;height:3px;border-radius:50%;background:#6b8f71}
+.hero-v6-coordinate{position:absolute;right:var(--g);top:50%;writing-mode:vertical-rl;font-size:7px;letter-spacing:.16em;color:rgba(169,187,163,.55)}
+@media(max-width:900px){.hero-v6{height:calc(100svh - 90px);min-height:680px}.hero-v6-content h1{font-size:clamp(66px,10vw,110px)}.hero-v6-bottom{gap:25px;margin-left:4vw}.hero-v6-coordinate{display:none}}
+@media(max-width:640px){.hero-v6{height:auto;min-height:calc(100svh - 62px);max-height:none;padding:25px 22px 22px}.hero-v6-top{grid-template-columns:1fr auto;font-size:6px}.hero-v6-top>span:nth-child(2){display:none}.hero-v6-content{padding:10vh 0 4vh}.hero-v6-overline{font-size:6px;gap:15px;margin-bottom:25px}.hero-v6-content h1{font-size:clamp(58px,15.2vw,96px);line-height:.88;letter-spacing:-.1em}.hero-v6-line-two{padding-left:5vw}.hero-v6-line-three{font-size:.55em;margin:20px 0 0 5vw;line-height:1.05}.hero-v6-bottom{display:flex;flex-direction:column;align-items:flex-start;gap:24px;margin:36px 0 0 5vw}.hero-v6-intro{max-width:330px}.hero-v6-intro p{font-size:10px}.hero-v6-achievement{padding-left:15px}.hero-v6-achievement strong{font-size:58px}.hero-v6-discover{font-size:7px}.hero-v6-rail{gap:8px;font-size:5px;flex-wrap:wrap}.hero-v6-coordinate{display:none}}
+@media(prefers-reduced-motion:reduce){.hero-v6 *{scroll-behavior:auto!important;transition:none!important}}
 </style></head>
 <body><div class="grain"></div><header class="top"><a class="logo" href="#home">YB<small>®</small></a><nav class="nav"><a href="#thinking">Perspective</a><a href="#impact">Impact</a><a href="#work">Selected work</a><a href="#career">Career</a></nav><a class="contact-link" href="mailto:yashbaid4959@gmail.com">Let's talk ↗</a></header>
 <main id="home">
-<section class="hero hero-v4" id="home">
-  <div class="hero-v4-noise" aria-hidden="true"></div>
-  <div class="hero-v4-top"><a class="hero-v4-brand" href="#home">YASH BAID<span>®</span></a><span>DUBLIN, IRELAND <i></i> AVAILABLE GLOBALLY</span><span>INDEPENDENT PORTFOLIO&nbsp; / &nbsp;2026</span></div>
-  <div class="hero-v4-body">
-    <div class="hero-v4-copy">
-      <p class="hero-v4-kicker"><i></i> DIGITAL STRATEGY&nbsp; / &nbsp;COMMERCIAL GROWTH</p>
-      <h1>Make<br>growth<br><em>matter.</em></h1>
-      <p class="hero-v4-intro">I’m Yash — a digital marketing strategist and hands-on growth leader connecting performance, e-commerce and commercial thinking to move businesses forward.</p>
-      <div class="hero-v4-tags"><span>7+ YEARS EXPERIENCE</span><span>19+ ACTIVE CLIENTS</span><span>PEOPLE-FIRST LEADER</span></div>
-      <a class="hero-v4-cta" href="#work">DISCOVER HOW I THINK <b>↗</b></a>
-    </div>
-    <div class="hero-v4-art">
-      <canvas id="growth-scene" aria-label="Animated 3D field of connected growth systems"></canvas>
-      <div class="hero-v4-art-wash"></div>
-      <div class="hero-v4-art-label"><span>THE BIGGER PICTURE</span><span>STRATEGY / PERFORMANCE / PEOPLE</span></div>
-      <div class="hero-v4-number"><span>2026 PORTFOLIO IMPACT</span><strong>€1.68<span>m+</span></strong><p>COMBINED E-COMMERCE SALES<br>ACROSS THE MANAGED PORTFOLIO</p></div>
-      <div class="hero-v4-orbit-label label-a"><i></i> COMMERCIAL STRATEGY</div>
-      <div class="hero-v4-orbit-label label-b"><i></i> E-COMMERCE</div>
-      <div class="hero-v4-orbit-label label-c"><i></i> PERFORMANCE</div>
-      <div class="hero-v4-art-bottom"><span>BUILT ON EVIDENCE.</span><span>DRIVEN BY PEOPLE.</span></div>
+<section class="hero hero-v6" id="home">
+  <canvas id="growth-scene" aria-label="Immersive animated 3D network representing connected business systems"></canvas>
+  <div class="hero-v6-atmosphere" aria-hidden="true"></div>
+  <div class="hero-v6-top"><a href="#home" class="hero-v6-brand">YASH BAID<span>®</span></a><span><i></i> DUBLIN, IRELAND / WORKING GLOBALLY</span><span>INDEPENDENT PORTFOLIO — 2026</span></div>
+  <div class="hero-v6-content">
+    <div class="hero-v6-overline"><span>01 / THE PERSPECTIVE</span><span>DIGITAL STRATEGY · COMMERCIAL GROWTH</span></div>
+    <h1><span class="hero-v6-line-one">Beyond the</span><span class="hero-v6-line-two">campaign.</span><span class="hero-v6-line-three">Into the <em>bigger picture.</em></span></h1>
+    <div class="hero-v6-bottom">
+      <div class="hero-v6-intro"><span class="hero-v6-rule"></span><p>I’m Yash — a digital marketing strategist who connects performance, e-commerce, technology and people to solve the problems <strong>behind the numbers.</strong></p></div>
+      <div class="hero-v6-achievement"><span class="hero-v6-achievement-label">2026 / MANAGED PORTFOLIO</span><strong>€1.68<span>m+</span></strong><p>COMBINED E-COMMERCE SALES</p></div>
+      <a class="hero-v6-discover" href="#thinking"><span>DISCOVER THE THINKING</span><b>↓</b></a>
     </div>
   </div>
-  <div class="hero-v4-bottom"><span>STRATEGY WITH SUBSTANCE. EXECUTION WITH INTENT.</span><a href="#thinking">SCROLL TO EXPLORE <b>↓</b></a><span>01 — INTRODUCTION</span></div>
+  <div class="hero-v6-rail"><span>STRATEGY</span><i></i><span>PERFORMANCE</span><i></i><span>COMMERCE</span><i></i><span>LEADERSHIP</span></div>
+  <div class="hero-v6-coordinate">53°21' N&nbsp; / &nbsp;06°15' W</div>
 </section>
 <section class="intro wrap" id="thinking"><div class="section-bar micro"><span>01 / A POINT OF VIEW</span><span>NOT JUST ANOTHER MARKETER</span></div><div class="intro-grid"><h2>Marketing is<br>the lever.<br><em>Business is<br>the outcome.</em></h2><div class="intro-copy"><p class="lead">The best growth decisions rarely begin inside an ad account.</p><p>They begin with a better question. Why is the business not making money? What is the customer actually buying? Where is the friction? Which market, product or process deserves investment? And what needs to change across the people doing the work?</p><p>I bring commercial judgement and hands-on digital expertise together — connecting acquisition, e-commerce, measurement and teams to the business objective.</p></div></div><div class="pillars"><div><b>01</b><span>See the whole<br>business.</span></div><div><b>02</b><span>Find the real<br>constraint.</span></div><div><b>03</b><span>Make the hard<br>decision.</span></div><div><b>04</b><span>Build momentum<br>that lasts.</span></div></div></section>
 <section class="impact wrap" id="impact"><div class="section-bar micro"><span>02 / SCALE & COMMERCIAL IMPACT</span><span>2026 PORTFOLIO SNAPSHOT</span></div><div class="impact-head"><h2>Not vanity metrics.<br><span style="color:var(--taupe)">Business context.</span></h2><p>A view of the portfolio and investment I work across — alongside the commercial outcomes delivered across selected e-commerce accounts.</p></div><div class="impact-stage"><div class="hero-number"><span class="label">COMBINED E-COMMERCE SALES / 2026</span><strong data-count="1.68" data-prefix="€" data-suffix="m+">€1.68m+</strong><p>Combined sales generated across managed e-commerce accounts during 2026.</p></div><div class="impact-side"><div class="mini-stat"><span>PAID MEDIA INVESTMENT</span><strong data-count="160" data-prefix="€" data-suffix="k">€160k</strong><p>Combined e-commerce advertising budget managed in 2026.</p></div><div class="mini-stat"><span>BLENDED E-COMMERCE ROAS</span><strong data-count="10.3" data-suffix="×">10.3×</strong><p>Combined return across managed e-commerce campaigns.</p></div></div></div><div class="portfolio-line"><div><strong>19</strong><span>ACTIVE EXTERNAL ACCOUNTS</span></div><div><strong>€25.25k</strong><span>MONTHLY AGENCY FEES*</span></div><div><strong>€28.65k</strong><span>MONTHLY AD BUDGETS*</span></div><div><strong>17</strong><span>NEW CLIENT ACCOUNTS CONTRIBUTED TO</span></div></div><p class="footnote">*Current active-account schedule. Agency-fee figure is the monthly run rate associated with the user's work, not total contract revenue; advertising budgets are not agency revenue. Annualised run rates are not represented as audited full-year results.</p></section>
