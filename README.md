@@ -39,7 +39,7 @@ npm run preview
 
 ## Content and confidentiality
 
-Client identities and individual financial figures are withheld. The homepage contains approved portfolio-wide aggregate figures only. Proxy measurement events are described as proxies and are not represented as verified purchases or bookings.
+Client identities and individual financial figures are withheld. The homepage uses capability-led proof points and contains no client-level financial figures. Proxy measurement events are described as proxies and are not represented as verified purchases or bookings.
 
 ## Deployment
 
