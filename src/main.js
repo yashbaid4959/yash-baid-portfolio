@@ -53,10 +53,10 @@ function motion(){
    if(kicker)gsap.fromTo(kicker,{y:24,autoAlpha:0},{y:0,autoAlpha:1,duration:.75,ease:'power3.out',scrollTrigger:{trigger:kicker,start:'top 88%',toggleActions:'play none none reverse'}});
    const heading=section.querySelector('h2');
    if(heading)gsap.fromTo(heading,{y:58,autoAlpha:0,clipPath:'inset(0 0 100% 0)'},{y:0,autoAlpha:1,clipPath:'inset(0 0 0% 0)',duration:1.05,ease:'power4.out',scrollTrigger:{trigger:heading,start:'top 86%',toggleActions:'play none none reverse'}});
-   const copy=section.querySelectorAll(':scope > .about-grid, :scope > .career-growth, :scope > .experience-heading, :scope > .experience-columns, :scope > .work-heading, :scope > .case-grid, :scope > .leadership-heading, :scope > .leadership-intro, :scope > .leadership-detail-grid, :scope > .technology-intro, :scope > .tool-filter, :scope > .tool-grid, :scope > .tool-detail, :scope > .education-layout, :scope > .contact-layout');
+   const copy=section.querySelectorAll(':scope > .about-grid, :scope > .experience-heading, :scope > .experience-columns, :scope > .work-heading, :scope > .case-grid, :scope > .leadership-heading, :scope > .leadership-intro, :scope > .leadership-detail-grid, :scope > .technology-intro, :scope > .tool-filter, :scope > .tool-grid, :scope > .tool-detail, :scope > .education-layout, :scope > .contact-layout');
    copy.forEach((el,i)=>gsap.fromTo(el,{y:38,autoAlpha:0},{y:0,autoAlpha:1,duration:.9,delay:i*.08,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%',toggleActions:'play none none reverse'}}));
   });
-  gsap.utils.toArray('.career-growth-stops article,.industry-card,.market-card,.case-card:not(.work-gallery .case-card),.leadership-detail-grid article,.leadership-stat,.tool,.education-records article,.contact-layout').forEach((el,i)=>{
+  gsap.utils.toArray('.industry-card,.market-card,.case-card:not(.work-gallery .case-card),.leadership-detail-grid article,.leadership-stat,.tool,.education-records article,.contact-layout').forEach((el,i)=>{
    gsap.from(el,{y:42,opacity:0,duration:.8,delay:(i%4)*.06,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 88%'}});
   });
   // Case-study pages use vertical scroll reveals rather than the homepage's horizontal story track.
@@ -73,6 +73,10 @@ function motion(){
     if(paragraphs.length)gsap.fromTo(paragraphs,{y:18},{y:0,stagger:.12,duration:.7,ease:'power2.out',scrollTrigger:{trigger:paragraphs[0],start:'top 88%',once:true}});
    });
   }
+  // Give photography a restrained depth move instead of a static fade.
+  gsap.utils.toArray('.case-image img,.story-panel img,.about-portrait img').forEach(img=>{
+   gsap.fromTo(img,{scale:1.1},{scale:1,ease:'none',scrollTrigger:{trigger:img,start:'top bottom',end:'bottom top',scrub:.7}});
+  });
   // Draw the career path and reveal its milestones as one connected story.
   const career=document.querySelector('.career-growth');
   if(career){
