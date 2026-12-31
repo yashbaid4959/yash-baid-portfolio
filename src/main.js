@@ -9,262 +9,128 @@ menu?.addEventListener('click', () => {
   menu.setAttribute('aria-expanded', String(open));
   menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
 });
-
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && header?.classList.contains('nav-open')) {
     header.classList.remove('nav-open');
     menu?.setAttribute('aria-expanded', 'false');
-    menu?.setAttribute('aria-label', 'Open navigation');
     menu?.focus();
   }
 });
-
-document.addEventListener('click', event => {
-  if (header?.classList.contains('nav-open') && !header.contains(event.target)) {
-    header.classList.remove('nav-open');
-    menu?.setAttribute('aria-expanded', 'false');
-    menu?.setAttribute('aria-label', 'Open navigation');
-  }
-});
-
-header?.querySelectorAll('nav a').forEach(link => {
-  link.addEventListener('click', () => {
-    header.classList.remove('nav-open');
-    menu?.setAttribute('aria-expanded', 'false');
-    menu?.setAttribute('aria-label', 'Open navigation');
-  });
-});
+header?.querySelectorAll('nav a').forEach(link => link.addEventListener('click', () => {
+  header.classList.remove('nav-open');
+  menu?.setAttribute('aria-expanded', 'false');
+}));
 
 async function createWorld(canvas, gsap, THREE) {
   if (!canvas || reduced || !window.WebGLRenderingContext) return;
+  const compact = matchMedia('(max-width:760px)').matches;
+  const renderer = new THREE.WebGLRenderer({canvas,alpha:true,antialias:!compact,powerPreference:'high-performance'});
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,compact?1:1.5));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.12;
 
-  let renderer;
-  let frame = 0;
-  let active = false;
-  let lastFrame = 0;
-  const compact = window.matchMedia('(max-width: 760px)').matches;
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0x282828,0.026);
+  const camera = new THREE.PerspectiveCamera(34,1,.1,100);
+  camera.position.set(0,.15,13);
 
-  try {
-    renderer = new THREE.WebGLRenderer({
-      canvas,
-      alpha: true,
-      antialias: !compact,
-      powerPreference: compact ? 'low-power' : 'high-performance'
+  const world = new THREE.Group();
+  scene.add(world);
+  const stone = new THREE.MeshStandardMaterial({color:0xe5e0da,roughness:.72,metalness:.04});
+  const olive = new THREE.MeshStandardMaterial({color:0x4f533f,roughness:.48,metalness:.16});
+  const glass = new THREE.MeshPhysicalMaterial({color:0xc9c7b9,roughness:.18,metalness:.12,transparent:true,opacity:.36,transmission:.22,thickness:.35});
+  const brass = new THREE.MeshStandardMaterial({color:0xae9859,roughness:.27,metalness:.76});
+  const charcoal = new THREE.MeshStandardMaterial({color:0x282828,roughness:.38,metalness:.3});
+
+  const structure = new THREE.Group();
+  world.add(structure);
+  const pieces = [];
+  function slab(w,h,d,mat,x,y,z,rx=0,ry=0,rz=0,group=structure) {
+    const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+    mesh.position.set(x,y,z); mesh.rotation.set(rx,ry,rz); group.add(mesh); return mesh;
+  }
+  // Three separated structural masses: a deliberate, asymmetric architectural composition.
+  const left=slab(.34,5.6,1.05,stone,-2.35,.1,-.4,0,0,-.045);
+  const centre=slab(.52,6.7,1.25,olive,.05,.05,-.8,0,0,.025);
+  const right=slab(.28,4.7,.9,stone,2.1,-.2,-.25,0,0,.07);
+  pieces.push({mesh:left,from:new THREE.Vector3(-3.9,.35,-1.7),rot:-.22});
+  pieces.push({mesh:right,from:new THREE.Vector3(3.55,-.25,-1.6),rot:.25});
+  // Translucent planes make the voids between the masses legible.
+  const pane1=slab(1.45,4.5,.075,glass,-1.2,.15,-.15,0,0,-.12);
+  const pane2=slab(1.2,3.8,.075,glass,1.15,.05,.1,0,0,.13);
+  pieces.push({mesh:pane1,from:new THREE.Vector3(-2.2,1.1,-2.2),rot:-.35});
+  pieces.push({mesh:pane2,from:new THREE.Vector3(2.1,-.9,-2),rot:.34});
+  // A single continuous lintel bridges the fragments into one system.
+  const lintel=slab(5.15,.22,.52,brass,0,2.75,-.3,0,0,-.025);
+  pieces.push({mesh:lintel,from:new THREE.Vector3(0,4.1,-2.1),rot:-.16});
+  slab(6.6,.18,2.4,charcoal,0,-3.15,-.65);
+  slab(5.7,.045,1.7,brass,0,-3.04,-.65);
+  // Architectural arch: a precise structural curve, not a decorative orbit.
+  const archCurve=new THREE.CatmullRomCurve3([
+    new THREE.Vector3(-2.7,-2.8,.35),new THREE.Vector3(-2.75,-.8,.45),
+    new THREE.Vector3(-2.1,1.25,.5),new THREE.Vector3(-.75,2.15,.48),
+    new THREE.Vector3(.9,2.05,.42),new THREE.Vector3(2.15,.9,.3),
+    new THREE.Vector3(2.65,-1.3,.18)
+  ]);
+  const arch=new THREE.Mesh(new THREE.TubeGeometry(archCurve,120,.055,10,false),brass);
+  structure.add(arch);
+  const inlay=slab(.035,5.2,.035,brass,-.7,.05,.75,0,0,.0);
+  inlay.scale.set(1,1,1);
+  // Fine vertical datum lines give the object scale and an architectural drawing quality.
+  for(let i=0;i<5;i++){
+    const line=slab(.012,5.4,.012,brass,-2.7+i*1.35,-.1,-1.55);
+    line.material=brass;
+  }
+  // Separate fragments begin displaced and resolve into their designed positions.
+  pieces.forEach((p,i)=>{
+    p.to=p.mesh.position.clone(); p.toRot=p.mesh.rotation.z;
+    p.mesh.position.copy(p.from); p.mesh.rotation.z=p.rot;
+  });
+
+  scene.add(new THREE.HemisphereLight(0xfbf8f3,0x4f533f,2.05));
+  const key=new THREE.DirectionalLight(0xfff0d7,3.5); key.position.set(-5,7,8); scene.add(key);
+  const rim=new THREE.DirectionalLight(0xae9859,2.4); rim.position.set(5,1,5); scene.add(rim);
+  const fill=new THREE.PointLight(0x8c9272,26,18); fill.position.set(-4,-2,4); scene.add(fill);
+  world.position.set(2.0,-.05,-.5);
+  world.rotation.y=-.12;
+
+  function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+  const ro=new ResizeObserver(resize);ro.observe(canvas);resize();
+  let active=false,raf=0,last=0;
+  function draw(t=0){if(!active)return;if(t-last>(compact?33:16)){renderer.render(scene,camera);last=t;}raf=requestAnimationFrame(draw);}
+  const io=new IntersectionObserver(([entry])=>{active=entry.isIntersecting;if(active)draw();else cancelAnimationFrame(raf);},{threshold:.01});
+  io.observe(canvas);active=true;draw();
+
+  const hero=document.querySelector('.hero');
+  if(hero){
+    const tl=gsap.timeline({scrollTrigger:{trigger:hero,start:'top top',end:'bottom bottom',scrub:1.15,invalidateOnRefresh:true}});
+    tl.to(world.rotation,{y:.17,x:-.035,ease:'none'},0)
+      .to(world.position,{x:1.15,y:-.5,z:-1.1,ease:'none'},0)
+      .to(camera.position,{x:-.55,y:.25,z:10.1,ease:'none'},0);
+    pieces.forEach((p,i)=>{
+      const at=.08+i*.105;
+      tl.to(p.mesh.position,{x:p.to.x,y:p.to.y,z:p.to.z,ease:'none'},at)
+        .to(p.mesh.rotation,{z:p.toRot,ease:'none'},at);
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, compact ? 1 : 1.5));
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
-
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 80);
-    camera.position.set(0, 0.1, 12);
-
-    const group = new THREE.Group();
-    scene.add(group);
-
-    const stone = new THREE.MeshPhysicalMaterial({
-      color: 0xe5e0da, roughness: 0.48, metalness: 0.08, clearcoat: 0.22
-    });
-    const olive = new THREE.MeshPhysicalMaterial({
-      color: 0x4f533f, roughness: 0.34, metalness: 0.18, clearcoat: 0.45
-    });
-    const gold = new THREE.MeshStandardMaterial({
-      color: 0xae9859, metalness: 0.7, roughness: 0.28
-    });
-    const dark = new THREE.MeshStandardMaterial({
-      color: 0x282828, metalness: 0.35, roughness: 0.38
-    });
-
-    function ribbon(points, radius, material, segments = 180) {
-      const curve = new THREE.CatmullRomCurve3(
-        points.map(point => new THREE.Vector3(...point)),
-        false,
-        'centripetal'
-      );
-      const mesh = new THREE.Mesh(
-        new THREE.TubeGeometry(curve, segments, radius, 12, false),
-        material
-      );
-      group.add(mesh);
-    }
-
-    ribbon([
-      [-3.9, -2.1, -0.8], [-3.2, -0.4, -0.6], [-2.8, 1.4, -0.2],
-      [-1.4, 2.25, 0.25], [0.1, 2.15, 0.35], [1.55, 1.25, 0.1],
-      [2.25, -0.2, -0.25], [2.5, -1.7, -0.6]
-    ], 0.23, stone);
-    ribbon([
-      [-2.7, -2.35, 0.2], [-1.7, -1.25, 0.45], [-1.35, 0.1, 0.7],
-      [-0.25, 1.2, 0.95], [1.2, 1.45, 0.8], [2.65, 0.65, 0.25],
-      [3.3, -0.85, -0.15]
-    ], 0.13, olive);
-    ribbon([
-      [-3.5, -1.55, -1.1], [-2.3, -0.85, -0.7], [-1.1, -0.35, -0.3],
-      [0.15, 0.45, 0.2], [1.5, 0.9, 0.45], [2.75, 0.2, 0.3],
-      [3.6, -0.9, 0.05]
-    ], 0.035, gold);
-
-    const plinth = new THREE.Mesh(new THREE.BoxGeometry(7.2, 0.12, 3.2), dark);
-    plinth.position.set(0, -2.25, -0.5);
-    group.add(plinth);
-
-    const inner = new THREE.Mesh(new THREE.TorusGeometry(1.12, 0.025, 8, 120), gold);
-    inner.position.set(0.1, 0.05, 0.95);
-    inner.scale.set(1.5, 1.9, 1);
-    group.add(inner);
-
-    const fragments = [];
-    const materials = [stone, olive, gold];
-    for (let i = 0; i < 3; i++) {
-      const arc = new THREE.Mesh(
-        new THREE.TorusGeometry(0.72 + i * 0.12, 0.075, 10, 64, Math.PI * 1.18),
-        materials[i]
-      );
-      arc.rotation.set(0.2 + i * 0.3, 0.4 - i * 0.2, Math.PI * (0.18 + i * 0.22));
-      arc.position.set((i - 1) * 1.5, 1.8 - i * 0.8, -1.8 + i * 0.35);
-      arc.scale.set(0.9, 1.25, 0.8);
-      group.add(arc);
-      fragments.push({ mesh: arc, origin: arc.position.clone(), rotation: arc.rotation.clone() });
-    }
-
-    fragments.forEach((fragment, i) => {
-      fragment.mesh.position.set(
-        fragment.origin.x + (i - 1) * 1.65,
-        fragment.origin.y + (i % 2 ? 2.1 : -2.2),
-        fragment.origin.z - 2.6
-      );
-      fragment.mesh.rotation.set(
-        fragment.rotation.x + 1.1,
-        fragment.rotation.y - 0.9,
-        fragment.rotation.z + 1.4
-      );
-      fragment.mesh.scale.setScalar(0.68);
-    });
-
-    scene.add(new THREE.AmbientLight(0xfbf8f3, 1.15));
-    const key = new THREE.DirectionalLight(0xfbf8f3, 3.2);
-    key.position.set(-4, 6, 7);
-    scene.add(key);
-    const oliveLight = new THREE.PointLight(0x4f533f, 42, 18, 2);
-    oliveLight.position.set(4, 1, 3);
-    scene.add(oliveLight);
-    const goldLight = new THREE.PointLight(0xae9859, 24, 14, 2);
-    goldLight.position.set(-3, -1, 4);
-    scene.add(goldLight);
-
-    group.position.set(2.3, -0.15, -0.5);
-    group.rotation.z = -0.12;
-
-    function resize() {
-      const width = canvas.clientWidth;
-      const height = canvas.clientHeight;
-      if (!width || !height) return;
-      renderer.setSize(width, height, false);
-      camera.aspect = width / height;
-      camera.updateProjectionMatrix();
-    }
-
-    function draw(timestamp = 0) {
-      if (!active) return;
-      const frameInterval = compact ? 1000 / 30 : 1000 / 60;
-      if (timestamp - lastFrame >= frameInterval) {
-        renderer.render(scene, camera);
-        lastFrame = timestamp;
-      }
-      frame = requestAnimationFrame(draw);
-    }
-
-    const resizeObserver = new ResizeObserver(resize);
-    resizeObserver.observe(canvas);
-    resize();
-
-    const visibilityObserver = new IntersectionObserver(entries => {
-      active = entries[0].isIntersecting;
-      if (active) draw();
-      else cancelAnimationFrame(frame);
-    }, { threshold: 0.01 });
-    visibilityObserver.observe(canvas);
-    active = true;
-    draw();
-
-    const hero = document.querySelector('.hero');
-    if (hero) {
-      const timeline = gsap.timeline({
-        scrollTrigger: {
-          trigger: hero,
-          start: 'top top',
-          end: 'bottom bottom',
-          scrub: 1,
-          invalidateOnRefresh: true
-        }
-      });
-
-      timeline
-        .fromTo(group.rotation,
-          { y: -0.22, x: 0.08, z: -0.12 },
-          { y: 0.16, x: -0.04, z: 0.06, ease: 'none' }, 0)
-        .fromTo(group.scale,
-          { x: 0.82, y: 0.82, z: 0.82 },
-          { x: 1.12, y: 1.12, z: 1.12, ease: 'none' }, 0)
-        .to(group.position, { x: 1.1, y: -0.45, z: -1.15, ease: 'none' }, 0.72)
-        .to(camera.position, { x: -0.55, y: 0.25, z: 10.4, ease: 'none' }, 0.72);
-
-      fragments.forEach((fragment, i) => {
-        const at = 0.08 + i * 0.1;
-        timeline.to(fragment.mesh.position, {
-          x: fragment.origin.x, y: fragment.origin.y, z: fragment.origin.z, ease: 'none'
-        }, at);
-        timeline.to(fragment.mesh.rotation, {
-          x: fragment.rotation.x, y: fragment.rotation.y, z: fragment.rotation.z, ease: 'none'
-        }, at);
-        timeline.to(fragment.mesh.scale, { x: 1, y: 1, z: 1, ease: 'none' }, at);
-      });
-    }
-  } catch (error) {
-    console.warn('Architectural scene unavailable; using editorial fallback.', error);
-    canvas.style.display = 'none';
   }
 }
 
-async function enhanceHomepage() {
-  const canvas = document.querySelector('.hero-canvas');
-  if (!canvas || reduced) return;
-
-  try {
-    const [{ default: gsap }, THREE] = await Promise.all([
-      import('gsap'),
-      import('three')
-    ]);
-    const { ScrollTrigger } = await import('gsap/ScrollTrigger');
+async function enhance(){
+  const canvas=document.querySelector('.hero-canvas');
+  if(!canvas||reduced)return;
+  try{
+    const [{default:gsap},THREE]=await Promise.all([import('gsap'),import('three')]);
+    const {ScrollTrigger}=await import('gsap/ScrollTrigger');
     gsap.registerPlugin(ScrollTrigger);
-    await createWorld(canvas, gsap, THREE);
-
-    gsap.from('.hero-copy', {
-      y: 35, opacity: 0, duration: 1.1, ease: 'power2.out', delay: 0.12
+    await createWorld(canvas,gsap,THREE);
+    gsap.from('.hero-copy',{y:32,opacity:0,duration:1.1,ease:'power2.out',delay:.15});
+    gsap.from('.hero-proof',{y:22,opacity:0,duration:.9,ease:'power2.out',delay:.4});
+    gsap.utils.toArray('.project-row').forEach((el,i)=>gsap.from(el,{y:28,opacity:0,duration:.7,delay:i*.04,scrollTrigger:{trigger:el,start:'top 88%'}}));
+    gsap.utils.toArray('.editorial-section,.olive-section,.capabilities-section,.education-section').forEach(section=>{
+      const target=section.querySelector('.two-col,.work-heading');
+      if(target)gsap.from(target,{y:26,opacity:0,duration:.8,scrollTrigger:{trigger:section,start:'top 76%'}});
     });
-    gsap.from('.hero-proof', {
-      y: 25, opacity: 0, duration: 1, ease: 'power2.out', delay: 0.45
-    });
-    gsap.utils.toArray('.project-row').forEach(row => {
-      gsap.from(row, {
-        y: 35, opacity: 0, duration: 0.8, ease: 'power2.out',
-        scrollTrigger: { trigger: row, start: 'top 88%' }
-      });
-    });
-    gsap.utils.toArray('.editorial-section,.olive-section,.capabilities-section,.education-section')
-      .forEach(section => {
-        const target = section.querySelector('.two-col, .work-heading');
-        if (!target) return;
-        gsap.from(target, {
-          y: 28, opacity: 0, duration: 0.8, ease: 'power2.out',
-          scrollTrigger: { trigger: section, start: 'top 75%' }
-        });
-      });
-  } catch (error) {
-    console.warn('Homepage enhancement unavailable; using the static experience.', error);
-    canvas.style.display = 'none';
-  }
+  }catch(error){console.warn('Motion enhancement unavailable; editorial layout remains available.',error);canvas.style.display='none';}
 }
-
-enhanceHomepage();
+enhance();
