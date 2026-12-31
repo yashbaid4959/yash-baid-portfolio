@@ -23,8 +23,24 @@ function motion(){
    gsap.to(track,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'.story-section',start:'top top',end:()=>'+='+dist(),pin:true,scrub:1.25,invalidateOnRefresh:true}});
    gsap.to('.story-progress-fill',{scaleX:1,ease:'none',scrollTrigger:{trigger:'.story-section',start:'top top',end:()=>'+='+dist(),scrub:true}});
   }
+  // Scroll-linked SVG typography mask: the WORK glyphs open onto the dark gallery beneath.
+  const workReveal=document.querySelector('.work-reveal');
+  if(workReveal){
+   const word=workReveal.querySelector('.work-reveal__word');
+   const solid=workReveal.querySelector('.work-reveal__solid');
+   const copy=workReveal.querySelector('.work-reveal__copy');
+   const index=workReveal.querySelector('.work-reveal__index');
+   const timeline=gsap.timeline({scrollTrigger:{
+    trigger:workReveal,start:'top top',end:'bottom bottom',scrub:1,
+    invalidateOnRefresh:true
+   }});
+   timeline.fromTo(word,{scale:1},{scale:11,ease:'none'},0);
+   timeline.fromTo(solid,{opacity:0},{opacity:1,ease:'none'},.58);
+   timeline.to(copy,{opacity:0,y:-24,ease:'none'},.45);
+   timeline.to(index,{opacity:0,ease:'none'},.35);
+  }
   // Section-to-section transitions: a restrained rise, reveal and content cascade.
-  gsap.utils.toArray('.section-transition').forEach((section,index)=>{
+  gsap.utils.toArray('.section-transition:not(.work-gallery)').forEach((section,index)=>{
    gsap.fromTo(section,
     {y:64,autoAlpha:.45,clipPath:'inset(0% 0% 7% 0%)'},
     {y:0,autoAlpha:1,clipPath:'inset(0% 0% 0% 0%)',ease:'none',
@@ -36,7 +52,7 @@ function motion(){
    const copy=section.querySelectorAll(':scope > .about-grid, :scope > .career-growth, :scope > .experience-heading, :scope > .experience-columns, :scope > .work-heading, :scope > .case-grid, :scope > .leadership-heading, :scope > .leadership-intro, :scope > .leadership-detail-grid, :scope > .technology-intro, :scope > .tool-filter, :scope > .tool-grid, :scope > .tool-detail, :scope > .education-layout, :scope > .contact-layout');
    copy.forEach((el,i)=>gsap.fromTo(el,{y:38,autoAlpha:0},{y:0,autoAlpha:1,duration:.9,delay:i*.08,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%',toggleActions:'play none none reverse'}}));
   });
-  gsap.utils.toArray('.career-growth-stops article,.industry-card,.market-card,.case-card,.leadership-detail-grid article,.leadership-stat,.tool,.education-records article,.contact-layout').forEach((el,i)=>{
+  gsap.utils.toArray('.career-growth-stops article,.industry-card,.market-card,.case-card:not(.work-gallery .case-card),.leadership-detail-grid article,.leadership-stat,.tool,.education-records article,.contact-layout').forEach((el,i)=>{
    gsap.from(el,{y:42,opacity:0,duration:.8,delay:(i%4)*.06,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 88%'}});
   });
   // Case-study pages use vertical scroll reveals rather than the homepage's horizontal story track.
