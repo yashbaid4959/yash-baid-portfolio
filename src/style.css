@@ -18,3 +18,9 @@
 .perspective:before{content:"";position:absolute;z-index:0;right:-12vw;top:-18vw;width:58vw;height:58vw;border:1px solid rgba(107,143,113,.22);border-radius:50%;box-shadow:0 0 0 5vw rgba(107,143,113,.035),0 0 0 10vw rgba(107,143,113,.025);pointer-events:none}
 .perspective>*{position:relative;z-index:1}.perspective-mark{color:rgba(15,27,23,.075);transform:rotate(-8deg) translateY(-12px)}.perspective-mark span:nth-child(2){color:rgba(107,143,163,.0)}.perspective-mark span:nth-child(2){color:rgba(107,143,113,.28)}.perspective-mark span:nth-child(4){color:rgba(15,27,23,.11)}
 @media(max-width:700px){.opening{height:160svh;min-height:1050px}.opening-title{top:27%}.opening h1{font-size:clamp(74px,17vw,124px)}.opening-proof{bottom:17%}.opening-vignette{background:linear-gradient(90deg,rgba(15,27,23,.84),rgba(15,27,23,.24)),linear-gradient(0deg,var(--ink),transparent 28%,transparent 80%,var(--ink))}.perspective:before{width:100vw;height:100vw;right:-48vw;top:2vh}}
+
+/* Seamless handoff: the hero's charcoal environment dissolves into the next chapter. */
+.perspective{margin-top:-1px;padding-top:clamp(170px,22vh,270px);background:linear-gradient(180deg,#0f1b17 0%,#26372f 8%,#dce0d5 24%,#f5f3ec 38%)}
+.perspective:before{top:-5vw;right:-10vw;opacity:.72}
+.perspective-mark{transform:rotate(-8deg) translateY(-12px)}
+@media(max-width:700px){.perspective{padding-top:190px;background:linear-gradient(180deg,#0f1b17 0%,#26372f 8%,#dce0d5 26%,#f5f3ec 42%)}}
