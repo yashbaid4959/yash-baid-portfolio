@@ -106,7 +106,7 @@ html{max-width:100%;overflow-x:clip}body{width:100%;max-width:100%;overflow-x:cl
 
 /* Editorial typography-mask transition into the selected-work gallery */
 .work-reveal{position:relative;height:220vh;margin:0;isolation:isolate;z-index:5;background:transparent}
-.work-reveal__pin{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden;background:#F7F6F2;color:#141414;display:grid;place-items:center;isolation:isolate}
+.work-reveal__pin{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden;background:transparent;color:#141414;display:grid;place-items:center;isolation:isolate}
 .work-reveal__copy{position:relative;z-index:3;width:min(760px,calc(100% - 48px));text-align:center;pointer-events:none}
 .work-reveal__copy .eyebrow{justify-content:center;color:#756e5c;font-size:9px;letter-spacing:.18em}
 .work-reveal__copy h2{font-size:clamp(48px,7vw,100px);line-height:.98;letter-spacing:-.075em;font-weight:500;margin:26px 0;color:#141414}
@@ -114,7 +114,7 @@ html{max-width:100%;overflow-x:clip}body{width:100%;max-width:100%;overflow-x:cl
 .work-reveal__copy>p:last-child{max-width:430px;margin:0 auto;font-size:clamp(13px,1.2vw,16px);line-height:1.8;color:#141414b8}
 .work-reveal__mask,.work-reveal__solid{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .work-reveal__mask{z-index:1;overflow:visible}
-.work-reveal__word{font-family:Montserrat,Arial,sans-serif;font-size:245px;font-weight:800;letter-spacing:-.075em;fill:#fff;transform-box:fill-box;transform-origin:center;will-change:transform}
+.work-reveal__word{font-family:Montserrat,Arial,sans-serif;font-size:245px;font-weight:800;letter-spacing:-.075em;fill:#000;transform-box:fill-box;transform-origin:center;will-change:transform}
 .work-reveal__solid{z-index:2;background:#111;opacity:0}
 .work-reveal__index{position:absolute;z-index:4;bottom:28px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:8px;letter-spacing:.16em;color:#141414a6}
 .work-reveal__index i{font-style:normal;margin-left:12px;color:#8b684b}
