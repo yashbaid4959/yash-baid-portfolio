@@ -50,30 +50,61 @@
 @media(max-width:900px){.hero-v2{min-height:720px}.hero-main{grid-template-columns:1fr .8fr;gap:0}.hero-copy-v2 h1{font-size:clamp(76px,11vw,120px)}.hero-bottom-copy{display:block;margin-top:30px}.hero-bottom-copy p{margin-bottom:18px}.hero-art{width:115%;margin-right:-15%}.art-node{font-size:7px}}
 @media(max-width:640px){.top{height:62px}.top .nav{display:none}.hero-v2{height:auto;min-height:100svh;max-height:none;padding:88px 22px 20px}.hero-topline{grid-template-columns:1fr auto;font-size:7px}.hero-location{display:none}.hero-index{font-size:7px}.hero-main{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:0;padding:45px 0 20px}.hero-copy-v2{padding:0}.hero-kicker{font-size:7px;margin-bottom:25px}.hero-copy-v2 h1{font-size:clamp(70px,17vw,112px);line-height:.82;letter-spacing:-.105em}.hero-copy-v2 h1 .outline-word{-webkit-text-stroke:1px rgba(245,243,236,.76)}.hero-bottom-copy{margin:26px 0 0 4px;display:block}.hero-bottom-copy p{font-size:11px;max-width:300px;margin-bottom:14px}.hero-cta{font-size:8px;padding:10px 0}.hero-art{width:min(100%,420px);aspect-ratio:1;margin:0 auto -12px;max-height:none}.art-node{font-size:6px;gap:6px}.art-node i{width:4px;height:4px}.node-one{left:6%}.node-two{right:-2%}.node-three{right:-2%}.node-four{left:7%}.art-caption{font-size:6px}.hero-footer-v2{font-size:6px;grid-template-columns:1fr auto 1fr;gap:8px;padding-top:14px}.hero-footer-v2>span:first-child{max-width:110px;line-height:1.5}.hero-footer-v2 a{gap:7px;font-size:6px}.hero-footer-v2>span:last-child{font-size:6px}}
 @media(prefers-reduced-motion:reduce){.orbit-a,.orbit-b,.orbit-c,.art-core{animation:none!important}.hero-cta{transition:none}}
+
+/* CV-LED CINEMATIC HERO */
+.hero-v3{height:100svh;min-height:760px;max-height:1100px;padding:104px var(--g) 24px;background:#0f1b17;color:#f5f3ec;position:relative;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.hero-v3-grid{position:absolute;inset:0;opacity:.11;background-image:linear-gradient(rgba(245,243,236,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(245,243,236,.16) 1px,transparent 1px);background-size:8.33vw 8.33vw;mask-image:linear-gradient(90deg,#000,transparent 95%);pointer-events:none}
+.hero-v3-top,.hero-v3-stage,.hero-v3-bottom{position:relative;z-index:2}
+.hero-v3-top{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;font-size:8px;letter-spacing:.15em;font-weight:700;color:rgba(245,243,236,.52)}
+.hero-v3-top>span:nth-child(2){text-align:center}.hero-v3-top>span:last-child{text-align:right}
+.hero-v3-logo{font-size:15px;letter-spacing:-.04em;color:#f5f3ec}.hero-v3-logo span{font-size:8px;color:#a9bba3;vertical-align:top;margin-left:3px}
+.hero-v3-stage{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1.08fr;align-items:center;gap:3vw;padding:26px 0}
+.hero-v3-copy{position:relative;z-index:4}.hero-v3-kicker{font-size:8px;line-height:1.8;letter-spacing:.13em;font-weight:800;color:#a9bba3;margin:0 0 28px;max-width:480px}.hero-v3-kicker i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#a9bba3;margin:0 9px 1px 0;box-shadow:0 0 0 5px rgba(169,187,163,.1)}
+.hero-v3-copy h1{font-size:clamp(72px,8.2vw,126px);line-height:.83;letter-spacing:-.095em;font-weight:700;margin:0;color:#f5f3ec}.hero-v3-copy h1 em{font-style:normal;color:#a9bba3}
+.hero-v3-intro{font-size:11px;line-height:1.9;color:rgba(245,243,236,.7);max-width:430px;margin:29px 0 20px}
+.hero-v3-proof{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:7px;letter-spacing:.11em;font-weight:800;color:rgba(245,243,236,.48);padding-top:17px;border-top:1px solid rgba(245,243,236,.16);max-width:440px}
+.hero-v3-link{display:inline-flex;gap:30px;align-items:center;margin-top:24px;padding-bottom:10px;border-bottom:1px solid rgba(169,187,163,.65);font-size:8px;letter-spacing:.13em;font-weight:800}.hero-v3-link b{font-size:18px;color:#a9bba3;font-weight:400;transition:transform .25s}.hero-v3-link:hover b{transform:translate(4px,-4px)}
+.hero-v3-visual{height:min(68vh,660px);min-height:440px;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 46%,rgba(107,143,113,.16),rgba(15,27,23,0) 68%);border-left:1px solid rgba(169,187,163,.15)}
+#growth-scene{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero-v3-visual-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#0f1b17 0%,rgba(15,27,23,.06) 24%,transparent 75%),linear-gradient(0deg,#0f1b17 0%,transparent 22%,transparent 78%,#0f1b17 100%)}
+.hero-v3-eyebrow,.hero-v3-foot{position:absolute;z-index:3;left:25px;right:25px;display:flex;justify-content:space-between;font-size:7px;letter-spacing:.14em;font-weight:800;color:rgba(245,243,236,.42)}.hero-v3-eyebrow{top:18px}.hero-v3-foot{bottom:17px}
+.hero-v3-metric{position:absolute;z-index:3;left:12%;top:36%;display:flex;flex-direction:column;gap:9px;text-shadow:0 3px 25px rgba(0,0,0,.4)}
+.metric-label,.metric-caption{font-size:7px;letter-spacing:.15em;font-weight:800;color:#a9bba3}.hero-v3-metric strong{font-size:clamp(56px,7vw,100px);line-height:.95;letter-spacing:-.085em;font-weight:700;color:#f5f3ec}.metric-caption{color:rgba(245,243,236,.6);font-size:6px}
+.hero-v3-side-metrics{position:absolute;z-index:3;right:5%;top:36%;display:flex;flex-direction:column;gap:20px;text-align:right}.hero-v3-side-metrics div{display:flex;flex-direction:column;gap:4px}.hero-v3-side-metrics span{font-size:6px;letter-spacing:.12em;color:rgba(245,243,236,.48);font-weight:800}.hero-v3-side-metrics b{font-size:clamp(17px,2vw,26px);letter-spacing:-.05em;color:#a9bba3}
+.hero-v3-timeline{position:absolute;z-index:3;left:12%;right:12%;bottom:52px;display:flex;gap:5px}.hero-v3-timeline i{height:2px;flex:1;background:rgba(245,243,236,.2)}.hero-v3-timeline i:first-child{background:#a9bba3}
+.hero-v3-bottom{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;border-top:1px solid rgba(245,243,236,.16);padding-top:16px;font-size:7px;letter-spacing:.13em;font-weight:800;color:rgba(245,243,236,.42)}.hero-v3-bottom a{justify-self:center;color:#f5f3ec}.hero-v3-bottom a b{font-size:15px;color:#a9bba3;margin-left:12px;font-weight:400}.hero-v3-bottom span:last-child{text-align:right}
+@media(max-width:900px){.hero-v3{min-height:700px}.hero-v3-stage{grid-template-columns:.95fr 1.05fr;gap:1vw}.hero-v3-copy h1{font-size:clamp(64px,9vw,100px)}.hero-v3-visual{min-height:400px}.hero-v3-side-metrics{right:3%}}
+@media(max-width:640px){.hero-v3{height:auto;min-height:100svh;max-height:none;padding:88px 22px 18px}.hero-v3-top{grid-template-columns:1fr auto;font-size:6px}.hero-v3-top>span:nth-child(2){display:none}.hero-v3-stage{display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:40px 0 14px}.hero-v3-kicker{font-size:7px;margin-bottom:21px}.hero-v3-copy h1{font-size:clamp(68px,17vw,105px)}.hero-v3-intro{font-size:10px;line-height:1.75;margin:21px 0 16px;max-width:360px}.hero-v3-proof{font-size:6px;gap:8px 12px;padding-top:12px}.hero-v3-link{margin-top:16px;font-size:7px}.hero-v3-visual{height:340px;min-height:340px;border-left:0;border-top:1px solid rgba(169,187,163,.14)}.hero-v3-metric{left:8%;top:34%}.hero-v3-metric strong{font-size:58px}.hero-v3-side-metrics{right:4%;top:34%;gap:13px}.hero-v3-side-metrics b{font-size:18px}.hero-v3-eyebrow,.hero-v3-foot{left:10px;right:10px;font-size:6px}.hero-v3-timeline{left:8%;right:8%;bottom:45px}.hero-v3-bottom{grid-template-columns:1fr auto;gap:10px;font-size:6px}.hero-v3-bottom a{justify-self:end}.hero-v3-bottom>span:last-child{display:none}}
+@media(prefers-reduced-motion:reduce){.hero-v3 *{scroll-behavior:auto!important}}
 </style></head>
 <body><div class="grain"></div><header class="top"><a class="logo" href="#home">YB<small>®</small></a><nav class="nav"><a href="#thinking">Perspective</a><a href="#impact">Impact</a><a href="#work">Selected work</a><a href="#career">Career</a></nav><a class="contact-link" href="mailto:yashbaid4959@gmail.com">Let's talk ↗</a></header>
 <main id="home">
-<section class="hero hero-v2" id="home">
-  <div class="hero-gridline" aria-hidden="true"></div>
-  <div class="hero-topline"><span class="hero-mark">YB<span>®</span></span><span class="hero-location">DUBLIN, IRELAND <i></i> WORKING GLOBALLY</span><span class="hero-index">INDEPENDENT PERSPECTIVE / 2026</span></div>
-  <div class="hero-main">
-    <div class="hero-copy-v2">
-      <p class="hero-kicker"><span class="kicker-dot"></span> DIGITAL GROWTH · COMMERCIAL STRATEGY</p>
-      <h1>Make<br><span class="outline-word">growth</span><br>make <em>sense.</em></h1>
-      <div class="hero-bottom-copy"><p>I connect digital performance, e-commerce and commercial thinking to solve the problems <strong>behind the numbers.</strong></p><a class="hero-cta" href="#work"><span>EXPLORE SELECTED WORK</span><b>↗</b></a></div>
+<section class="hero hero-v3" id="home">
+  <div class="hero-v3-grid" aria-hidden="true"></div>
+  <div class="hero-v3-top"><span class="hero-v3-logo">YASH BAID<span>®</span></span><span>DUBLIN, IRELAND&nbsp; / &nbsp;WORKING GLOBALLY</span><span>PORTFOLIO — 2026</span></div>
+  <div class="hero-v3-stage">
+    <div class="hero-v3-copy">
+      <p class="hero-v3-kicker"><i></i> DIGITAL MARKETING STRATEGIST · GROWTH DRIVER · PEOPLE-FIRST LEADER</p>
+      <h1>Growth<br>is more<br>than a <em>number.</em></h1>
+      <p class="hero-v3-intro">I connect digital performance with commercial reality — building growth strategies that make businesses stronger, teams more capable and results more meaningful.</p>
+      <div class="hero-v3-proof"><span>7+ YEARS EXPERIENCE</span><span>19+ ACTIVE CLIENTS</span><span>IRELAND · UK · GLOBAL</span></div>
+      <a class="hero-v3-link" href="#work">EXPLORE THE WORK <b>↗</b></a>
     </div>
-    <div class="hero-art" aria-label="Abstract visual representing connected growth systems">
-      <div class="art-caption art-caption-top"><span>THE BIGGER PICTURE</span><span>01 — 04</span></div>
-      <div class="art-orbit orbit-a"></div><div class="art-orbit orbit-b"></div><div class="art-orbit orbit-c"></div>
-      <div class="art-core"><span class="core-cross">＋</span><span class="core-word">GROWTH</span><span class="core-sub">IS A SYSTEM</span></div>
-      <div class="art-node node-one"><i></i><span>01 / STRATEGY</span></div>
-      <div class="art-node node-two"><i></i><span>02 / PERFORMANCE</span></div>
-      <div class="art-node node-three"><i></i><span>03 / COMMERCE</span></div>
-      <div class="art-node node-four"><i></i><span>04 / PEOPLE</span></div>
-      <div class="art-caption art-caption-bottom"><span>CONNECTED THINKING</span><span>COMPOUND IMPACT ↗</span></div>
+    <div class="hero-v3-visual">
+      <canvas id="growth-scene" aria-label="Animated 3D visualization of connected commercial growth"></canvas>
+      <div class="hero-v3-visual-shade"></div>
+      <div class="hero-v3-eyebrow"><span>2026 / PORTFOLIO IMPACT</span><span>01 — 04</span></div>
+      <div class="hero-v3-metric" aria-live="off">
+        <span class="metric-label">COMBINED E-COMMERCE SALES</span>
+        <strong data-metric="sales">€1.68m+</strong>
+        <span class="metric-caption">GENERATED ACROSS MANAGED PORTFOLIO</span>
+      </div>
+      <div class="hero-v3-side-metrics"><div><span>PAID MEDIA BUDGET</span><b>€160k</b></div><div><span>COMBINED ROAS</span><b>10.3×</b></div><div><span>YEAR-ON-YEAR IMPACT</span><b>+102.2%</b></div></div>
+      <div class="hero-v3-timeline"><i></i><i></i><i></i><i></i></div>
+      <div class="hero-v3-foot"><span>COMMERCIAL THINKING. MEASURABLE GROWTH.</span><span>FIGURES: 2026 CV</span></div>
     </div>
   </div>
-  <div class="hero-footer-v2"><span>STRATEGY WITH SUBSTANCE. EXECUTION WITH INTENT.</span><a href="#thinking"><span>SCROLL TO DISCOVER</span><b>↓</b></a><span>01 / INTRODUCTION</span></div>
+  <div class="hero-v3-bottom"><span>STRATEGY / PERFORMANCE / E-COMMERCE / LEADERSHIP</span><a href="#thinking">SCROLL TO EXPLORE <b>↓</b></a><span>01 / INTRODUCTION</span></div>
 </section>
 <section class="intro wrap" id="thinking"><div class="section-bar micro"><span>01 / A POINT OF VIEW</span><span>NOT JUST ANOTHER MARKETER</span></div><div class="intro-grid"><h2>Marketing is<br>the lever.<br><em>Business is<br>the outcome.</em></h2><div class="intro-copy"><p class="lead">The best growth decisions rarely begin inside an ad account.</p><p>They begin with a better question. Why is the business not making money? What is the customer actually buying? Where is the friction? Which market, product or process deserves investment? And what needs to change across the people doing the work?</p><p>I bring commercial judgement and hands-on digital expertise together — connecting acquisition, e-commerce, measurement and teams to the business objective.</p></div></div><div class="pillars"><div><b>01</b><span>See the whole<br>business.</span></div><div><b>02</b><span>Find the real<br>constraint.</span></div><div><b>03</b><span>Make the hard<br>decision.</span></div><div><b>04</b><span>Build momentum<br>that lasts.</span></div></div></section>
 <section class="impact wrap" id="impact"><div class="section-bar micro"><span>02 / SCALE & COMMERCIAL IMPACT</span><span>2026 PORTFOLIO SNAPSHOT</span></div><div class="impact-head"><h2>Not vanity metrics.<br><span style="color:var(--taupe)">Business context.</span></h2><p>A view of the portfolio and investment I work across — alongside the commercial outcomes delivered across selected e-commerce accounts.</p></div><div class="impact-stage"><div class="hero-number"><span class="label">COMBINED E-COMMERCE SALES / 2026</span><strong data-count="1.68" data-prefix="€" data-suffix="m+">€1.68m+</strong><p>Combined sales generated across managed e-commerce accounts during 2026.</p></div><div class="impact-side"><div class="mini-stat"><span>PAID MEDIA INVESTMENT</span><strong data-count="160" data-prefix="€" data-suffix="k">€160k</strong><p>Combined e-commerce advertising budget managed in 2026.</p></div><div class="mini-stat"><span>BLENDED E-COMMERCE ROAS</span><strong data-count="10.3" data-suffix="×">10.3×</strong><p>Combined return across managed e-commerce campaigns.</p></div></div></div><div class="portfolio-line"><div><strong>19</strong><span>ACTIVE EXTERNAL ACCOUNTS</span></div><div><strong>€25.25k</strong><span>MONTHLY AGENCY FEES*</span></div><div><strong>€28.65k</strong><span>MONTHLY AD BUDGETS*</span></div><div><strong>17</strong><span>NEW CLIENT ACCOUNTS CONTRIBUTED TO</span></div></div><p class="footnote">*Current active-account schedule. Agency-fee figure is the monthly run rate associated with the user's work, not total contract revenue; advertising budgets are not agency revenue. Annualised run rates are not represented as audited full-year results.</p></section>
@@ -115,4 +146,32 @@ const modal=document.querySelector('.modal'),modalContent=document.querySelector
 document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{const d=cases[b.dataset.open];modalContent.innerHTML='<div class="micro" style="color:var(--taupe)">'+d.tag+'</div><h2>'+d.title+'</h2><p class="lead">'+d.lead+'</p><div class="modal-grid"><div><h4>THE BUSINESS CHALLENGE</h4><p>'+d.challenge+'</p></div><div><h4>THE DECISIONS & IMPLEMENTATION</h4><ul>'+d.moves.map(x=>'<li>'+x+'</li>').join('')+'</ul></div></div><div class="result"><h4>THE OUTCOME</h4><p>'+d.result+'</p></div><p class="note">'+d.note+'</p>';modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}));document.querySelector('.close').addEventListener('click',close);modal.addEventListener('click',e=>{if(e.target===modal)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 if(!reduce&&window.gsap&&window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);gsap.from('.hero h1 span',{y:110,opacity:0,duration:1.25,stagger:.16,ease:'power4.out',delay:.15});gsap.from('.hero-head,.hero-copy .micro,.hero-sub,.hero-foot',{y:20,opacity:0,duration:.8,stagger:.12,delay:.35});gsap.to('.orb-wrap',{yPercent:28,rotation:12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});gsap.to('.hero:before',{xPercent:7,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});document.querySelectorAll('.intro-grid,.pillars,.impact-head,.hero-number,.mini-stat,.deep-head,.deep-row,.role,.lead-grid,.about-grid').forEach(el=>gsap.from(el,{y:45,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}}));const rail=document.querySelector('#rail');if(innerWidth>760){gsap.to(rail,{x:()=>-(rail.scrollWidth-innerWidth),ease:'none',scrollTrigger:{trigger:'.chapter',start:'top top',end:()=>'+='+(rail.scrollWidth-innerWidth),pin:true,scrub:1.1,invalidateOnRefresh:true}});}document.querySelectorAll('[data-count]').forEach(el=>{const target=+el.dataset.count,pre=el.dataset.prefix||'',suf=el.dataset.suffix||'',obj={v:0};gsap.to(obj,{v:target,duration:1.7,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 88%',once:true},onUpdate:()=>el.textContent=pre+(target%1?obj.v.toFixed(2):Math.round(obj.v))+suf});});}
 // Hero visual is CSS-led: lightweight, responsive and intentionally restrained.
-</script></body></html>
+</script>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+const canvas=document.querySelector('#growth-scene');
+if(canvas&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ try{
+ const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);
+ const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(36,canvas.clientWidth/canvas.clientHeight,.1,100);camera.position.set(0,0,10);
+ const group=new THREE.Group();scene.add(group);
+ const geo=new THREE.IcosahedronGeometry(2.15,5);
+ const mat=new THREE.MeshPhysicalMaterial({color:0x9eb69a,metalness:.78,roughness:.27,wireframe:true,transparent:true,opacity:.34});
+ const mesh=new THREE.Mesh(geo,mat);group.add(mesh);
+ const inner=new THREE.Mesh(new THREE.IcosahedronGeometry(1.82,3),new THREE.MeshBasicMaterial({color:0xa9bba3,wireframe:true,transparent:true,opacity:.12}));group.add(inner);
+ const pointsGeo=new THREE.BufferGeometry();const count=1050;const arr=new Float32Array(count*3);
+ for(let i=0;i<count;i++){const r=2.65+Math.random()*1.25, a=Math.random()*Math.PI*2, b=Math.acos(2*Math.random()-1);arr[i*3]=r*Math.sin(b)*Math.cos(a);arr[i*3+1]=r*Math.cos(b);arr[i*3+2]=r*Math.sin(b)*Math.sin(a)}
+ pointsGeo.setAttribute('position',new THREE.BufferAttribute(arr,3));
+ const points=new THREE.Points(pointsGeo,new THREE.PointsMaterial({color:0xa9bba3,size:.018,transparent:true,opacity:.7}));group.add(points);
+ const ringMat=new THREE.MeshBasicMaterial({color:0x6b8f71,transparent:true,opacity:.5});
+ for(let k=0;k<3;k++){const ring=new THREE.Mesh(new THREE.TorusGeometry(2.75+k*.24,.006,5,220),ringMat);ring.rotation.set(.5+k*.47,.35+k*.6,.2+k*.5);group.add(ring)}
+ const light=new THREE.PointLight(0xc5d7bd,35,20);light.position.set(3,3,5);scene.add(light);
+ const clock=new THREE.Clock();let raf=0,active=true;
+ const resize=()=>{const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};new ResizeObserver(resize).observe(canvas);
+ const observer=new IntersectionObserver(entries=>{active=entries[0].isIntersecting;if(active)render()});observer.observe(canvas);
+ function render(){if(!active)return;const t=clock.getElapsedTime();group.rotation.y=t*.105;group.rotation.x=Math.sin(t*.19)*.12;mesh.rotation.z=t*.055;inner.rotation.y=-t*.14;points.rotation.y=-t*.035;camera.position.x=Math.sin(t*.12)*.18;camera.lookAt(0,0,0);renderer.render(scene,camera);raf=requestAnimationFrame(render)}
+ render();
+ }catch(e){canvas.style.display='none';console.warn('3D hero fallback active',e)}
+}
+</script>
+</body></html>
