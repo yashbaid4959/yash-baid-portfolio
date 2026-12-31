@@ -151,3 +151,48 @@ html{max-width:100%;overflow-x:clip}body{width:100%;max-width:100%;overflow-x:cl
  .work-reveal__index{color:#F7F6F28a}
  .work-gallery{margin-top:0}
 }
+
+
+/* Visibility and motion correction — case studies, career timeline and editorial reveal */
+.case-page{color:#26251f!important;background:var(--color-ivory)!important}
+.case-page .section-kicker,.case-page .section-kicker a{color:#77715f!important}
+.case-page .eyebrow.dark{color:#8b684b!important}
+.case-page h1,.case-page h2,.case-page section h2{color:#25241f!important}
+.case-page h1 em,.case-page h2 em{color:#8b684b!important}
+.case-page p,.case-page .sub-lead,.case-page section p{color:#514f48!important;opacity:1!important}
+.case-page section small{display:block;color:#8b684b;font-size:9px;font-weight:800;letter-spacing:.16em;margin-bottom:16px}
+.case-page .case-visual{position:relative;overflow:hidden;border-radius:28px;background:#242522}
+.case-page .case-visual span{color:#f7f6f2!important}
+.case-page .signal-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:34px 0 0}
+.case-page .signal-steps>div{min-height:130px;padding:22px;border:1px solid #8b684b55;background:#eee9df;display:flex;flex-direction:column;justify-content:space-between}
+.case-page .signal-steps b{font-size:clamp(28px,4vw,42px);font-weight:500;letter-spacing:-.06em;color:#9b794e}
+.case-page .signal-steps span{font-size:10px;line-height:1.5;color:#514f48}
+.sub-header{color:#25241f!important;background:var(--color-ivory)}
+.sub-header .brand-lockup,.sub-header>a:last-child{color:#25241f!important}
+.sub-footer{background:#242522;color:#f7f6f2}
+.career-growth{position:relative;border:1px solid #b4a47b55}
+.career-growth-line .growth-track{stroke-dasharray:1200;stroke-dashoffset:1200}
+.career-growth-line .growth-arrow{stroke-dasharray:90;stroke-dashoffset:90}
+.career-growth-stops article{position:relative;padding:22px 18px 16px;border:1px solid #77715f35;border-top:2px solid #a68b58;background:#fbf8f3;border-radius:0 0 14px 14px;transition:transform .35s ease,background .35s ease}
+.career-growth-stops article:hover{transform:translateY(-7px);background:#fff}
+.career-growth-stops article:before{content:"";position:absolute;top:-7px;left:18px;width:11px;height:11px;border-radius:50%;background:#a68b58;box-shadow:0 0 0 5px #a68b5825}
+.career-growth-stops article strong{color:#292820}
+.career-growth-stops article small{color:#5d5a50}
+.work-reveal__pin{background:#f7f6f2}
+.work-reveal__mask{z-index:2}
+.work-reveal__solid{z-index:1}
+.work-reveal__word{font-size:245px;transform-origin:500px 565px}
+.work-reveal__copy{z-index:4}
+.work-gallery{z-index:3}
+.case-page .case-navigation a{border:1px solid #8b684b55;padding:22px;border-radius:14px;transition:background .3s ease,transform .3s ease}
+.case-page .case-navigation a:hover{background:#eee9df;transform:translateY(-4px)}
+@media(max-width:767px){
+ .case-page .signal-steps{grid-template-columns:1fr;gap:8px}
+ .case-page .signal-steps>div{min-height:92px;padding:16px 18px}
+ .career-growth-stops article{padding:18px 16px}
+ .work-reveal__pin{background:#f7f6f2}
+}
+@media(prefers-reduced-motion:reduce){
+ .career-growth-line .growth-track,.career-growth-line .growth-arrow{stroke-dashoffset:0}
+ .career-growth-stops article{transition:none}
+}
