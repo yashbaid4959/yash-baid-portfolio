@@ -35,8 +35,12 @@ function motion(){
     invalidateOnRefresh:true
    }});
    timeline.fromTo(word,{scale:1},{scale:11,ease:'none'},0);
-   timeline.fromTo(solid,{opacity:0},{opacity:1,ease:'none'},.58);
-   timeline.to(copy,{opacity:0,y:-24,ease:'none'},.45);
+   timeline.fromTo(solid,{opacity:0},{opacity:1,ease:'none'},.82);
+   // Crossfade the editorial copy from ink to ivory before it leaves the frame.
+   timeline.to(copy.querySelectorAll('h2, p'),{color:'#F7F6F2',ease:'none'},.28);
+   timeline.to(copy.querySelector('h2 em'),{color:'#c6ad7b',ease:'none'},.28);
+   timeline.to(copy.querySelector('.eyebrow'),{color:'#c6ad7b',ease:'none'},.28);
+   timeline.to(copy,{opacity:0,y:-24,ease:'none'},.68);
    timeline.to(index,{opacity:0,ease:'none'},.35);
   }
   // Section-to-section transitions: a restrained rise, reveal and content cascade.
