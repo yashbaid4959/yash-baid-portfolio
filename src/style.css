@@ -194,3 +194,10 @@ html{max-width:100%;overflow-x:clip}body{width:100%;max-width:100%;overflow-x:cl
  .career-growth-line .growth-track,.career-growth-line .growth-arrow{stroke-dashoffset:0}
  .career-growth-stops article{transition:none}
 }
+
+@media(max-width:767px){
+ .career-growth-stops{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding-left:28px}
+ .career-growth-stops:before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:1px;background:linear-gradient(#a68b58,#a68b5833)}
+ .career-growth-stops article:before{left:-27px;top:20px}
+ .career-growth-stops article{border-radius:0 12px 12px 0}
+}
