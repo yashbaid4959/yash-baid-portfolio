@@ -62,6 +62,9 @@ function motion(){
  try{
   gsap.registerPlugin(ScrollTrigger,ScrollToPlugin);
   gsap.from('.welcome-copy',{y:45,opacity:0,duration:1.2,ease:'power3.out'});
+  // Let the opening identity linger and move with the visitor's scroll.
+  gsap.to('.welcome-copy',{y:-115,opacity:.18,ease:'none',scrollTrigger:{trigger:'.welcome',start:'top top',end:'bottom top',scrub:1.15}});
+  gsap.to('.hero-orbit-label',{y:-70,opacity:0,ease:'none',scrollTrigger:{trigger:'.welcome',start:'top top',end:'bottom top',scrub:1.1}});
   
   const track=document.querySelector('.story-track');
   if(track&&innerWidth>767){
