@@ -72,25 +72,28 @@ function motion(){
    gsap.to(track,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'.story-section',start:'top top',end:()=>'+='+dist(),pin:true,scrub:1.25,invalidateOnRefresh:true}});
    gsap.to('.story-progress-fill',{scaleX:1,ease:'none',scrollTrigger:{trigger:'.story-section',start:'top top',end:()=>'+='+dist(),scrub:true}});
   }
-  // Scroll-linked SVG typography mask: the WORK glyphs open onto the dark gallery beneath on desktop and mobile.
+  // Scroll-scrubbed typography reveal. The SVG letterforms are cut-outs,
+  // so the actual selected-work gallery is visible through the expanding word.
   const workReveal=document.querySelector('.work-reveal');
   if(workReveal){
    const word=workReveal.querySelector('.work-reveal__word');
    const solid=workReveal.querySelector('.work-reveal__solid');
    const copy=workReveal.querySelector('.work-reveal__copy');
    const index=workReveal.querySelector('.work-reveal__index');
-   const timeline=gsap.timeline({scrollTrigger:{
-    trigger:workReveal,start:'top top',end:'bottom bottom',scrub:1,
-    invalidateOnRefresh:true
-   }});
-   timeline.fromTo(word,{scale:1},{scale:5.8,ease:'none'},0);
-   timeline.fromTo(solid,{opacity:0},{opacity:1,ease:'none'},.82);
-   // Crossfade the editorial copy from ink to ivory before it leaves the frame.
-   timeline.to(copy.querySelectorAll('h2, p'),{color:'#F7F6F2',ease:'none'},.28);
-   timeline.to(copy.querySelector('h2 em'),{color:'#c6ad7b',ease:'none'},.28);
-   timeline.to(copy.querySelector('.eyebrow'),{color:'#c6ad7b',ease:'none'},.28);
-   timeline.to(copy,{opacity:0,y:-24,ease:'none'},.68);
-   timeline.to(index,{opacity:0,ease:'none'},.35);
+   if(word && solid && copy){
+    const timeline=gsap.timeline({scrollTrigger:{
+     trigger:workReveal,start:'top top',end:'bottom bottom',scrub:true,invalidateOnRefresh:true
+    }});
+    timeline.fromTo(word,{scale:1},{scale:7.2,ease:'none'},0);
+    timeline.to(copy.querySelectorAll('h2, p'),{color:'#F7F6F2',ease:'none'},.18);
+    timeline.to(copy.querySelector('h2 em'),{color:'#AE9859',ease:'none'},.18);
+    timeline.to(copy.querySelector('.eyebrow'),{color:'#AE9859',ease:'none'},.18);
+    timeline.to(copy,{autoAlpha:0,y:-20,ease:'none'},.58);
+    if(index)timeline.to(index,{autoAlpha:0,ease:'none'},.32);
+    // A restrained final dark settle; the underlying gallery remains visible
+    // through the type mask throughout the reveal.
+    timeline.to(solid,{opacity:.12,ease:'none'},.78);
+   }
   }
   // Section-to-section transitions: a restrained rise, reveal and content cascade.
   gsap.utils.toArray('.section-transition:not(.work-gallery)').forEach((section,index)=>{
