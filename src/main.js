@@ -63,7 +63,7 @@ function motion(){
   gsap.registerPlugin(ScrollTrigger,ScrollToPlugin);
   gsap.from('.welcome-copy',{y:45,opacity:0,duration:1.2,ease:'power3.out'});
   // Let the opening identity linger and move with the visitor's scroll.
-  gsap.to('.welcome-copy',{y:-115,opacity:.18,ease:'none',scrollTrigger:{trigger:'.welcome',start:'top top',end:'bottom top',scrub:1.15}});
+  gsap.to('.welcome-copy',{y:-55,ease:'none',scrollTrigger:{trigger:'.welcome',start:'top top',end:'bottom top',scrub:1.15}});
   gsap.to('.hero-orbit-label',{y:-70,opacity:0,ease:'none',scrollTrigger:{trigger:'.welcome',start:'top top',end:'bottom top',scrub:1.1}});
   
   const track=document.querySelector('.story-track');
@@ -72,34 +72,25 @@ function motion(){
    gsap.to(track,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'.story-section',start:'top top',end:()=>'+='+dist(),pin:true,scrub:1.25,invalidateOnRefresh:true}});
    gsap.to('.story-progress-fill',{scaleX:1,ease:'none',scrollTrigger:{trigger:'.story-section',start:'top top',end:()=>'+='+dist(),scrub:true}});
   }
-  // Scroll-scrubbed typography reveal. The SVG letterforms are cut-outs,
-  // so the actual selected-work gallery is visible through the expanding word.
+  // Reliable work transition: fade a solid dark surface over the light interstitial.
+  // The gallery is a normal document section beneath it; no SVG mask is required.
   const workReveal=document.querySelector('.work-reveal');
   if(workReveal){
-   const word=workReveal.querySelector('.work-reveal__word');
    const solid=workReveal.querySelector('.work-reveal__solid');
    const copy=workReveal.querySelector('.work-reveal__copy');
    const index=workReveal.querySelector('.work-reveal__index');
-   if(word && solid && copy){
-    const timeline=gsap.timeline({scrollTrigger:{
-     trigger:workReveal,start:'top top',end:'bottom bottom',scrub:true,invalidateOnRefresh:true
-    }});
-    timeline.fromTo(word,{scale:1},{scale:7.2,ease:'none'},0);
-    timeline.to(copy.querySelectorAll('h2, p'),{color:'#F7F6F2',ease:'none'},.18);
-    timeline.to(copy.querySelector('h2 em'),{color:'#AE9859',ease:'none'},.18);
-    timeline.to(copy.querySelector('.eyebrow'),{color:'#AE9859',ease:'none'},.18);
-    timeline.to(copy,{autoAlpha:0,y:-20,ease:'none'},.58);
-    if(index)timeline.to(index,{autoAlpha:0,ease:'none'},.32);
-    // A restrained final dark settle; the underlying gallery remains visible
-    // through the type mask throughout the reveal.
-    timeline.to(solid,{opacity:.12,ease:'none'},.78);
+   if(solid&&copy){
+    const timeline=gsap.timeline({scrollTrigger:{trigger:workReveal,start:'top top',end:'bottom bottom',scrub:true,invalidateOnRefresh:true}});
+    timeline.to(solid,{opacity:1,ease:'none'},.12);
+    timeline.to(copy,{y:-24,autoAlpha:0,ease:'none'},.55);
+    if(index)timeline.to(index,{autoAlpha:0,ease:'none'},.4);
    }
   }
   // Section-to-section transitions: a restrained rise, reveal and content cascade.
   gsap.utils.toArray('.section-transition:not(.work-gallery)').forEach((section,index)=>{
    gsap.fromTo(section,
-    {y:64,autoAlpha:.45,clipPath:'inset(0% 0% 7% 0%)'},
-    {y:0,autoAlpha:1,clipPath:'inset(0% 0% 0% 0%)',ease:'none',
+    {y:44,clipPath:'inset(0% 0% 4% 0%)'},
+    {y:0,clipPath:'inset(0% 0% 0% 0%)',ease:'none',
      scrollTrigger:{trigger:section,start:'top 92%',end:'top 42%',scrub:.85,invalidateOnRefresh:true}});
    const kicker=section.querySelector('.section-kicker');
    if(kicker)gsap.fromTo(kicker,{y:24,autoAlpha:0},{y:0,autoAlpha:1,duration:.75,ease:'power3.out',scrollTrigger:{trigger:kicker,start:'top 88%',toggleActions:'play none none reverse'}});
