@@ -23,7 +23,7 @@ function motion(){
    gsap.to(track,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'.story-section',start:'top top',end:()=>'+='+dist(),pin:true,scrub:1.25,invalidateOnRefresh:true}});
    gsap.to('.story-progress-fill',{scaleX:1,ease:'none',scrollTrigger:{trigger:'.story-section',start:'top top',end:()=>'+='+dist(),scrub:true}});
   }
-  // Scroll-linked SVG typography mask: the WORK glyphs open onto the dark gallery beneath.
+  // Scroll-linked SVG typography mask: the WORK glyphs open onto the dark gallery beneath on desktop and mobile.
   const workReveal=document.querySelector('.work-reveal');
   if(workReveal){
    const word=workReveal.querySelector('.work-reveal__word');
@@ -34,7 +34,7 @@ function motion(){
     trigger:workReveal,start:'top top',end:'bottom bottom',scrub:1,
     invalidateOnRefresh:true
    }});
-   timeline.fromTo(word,{scale:1},{scale:11,ease:'none'},0);
+   timeline.fromTo(word,{scale:1},{scale:5.8,ease:'none'},0);
    timeline.fromTo(solid,{opacity:0},{opacity:1,ease:'none'},.82);
    // Crossfade the editorial copy from ink to ivory before it leaves the frame.
    timeline.to(copy.querySelectorAll('h2, p'),{color:'#F7F6F2',ease:'none'},.28);
@@ -77,15 +77,13 @@ function motion(){
   gsap.utils.toArray('.case-image img,.story-panel img,.about-portrait img').forEach(img=>{
    gsap.fromTo(img,{scale:1.1},{scale:1,ease:'none',scrollTrigger:{trigger:img,start:'top bottom',end:'bottom top',scrub:.7}});
   });
-  // Draw the career path and reveal its milestones as one connected story.
+  // Career timeline: draw the rail with scroll and stagger the three milestones.
   const career=document.querySelector('.career-growth');
   if(career){
-   const path=career.querySelector('.growth-track'),arrow=career.querySelector('.growth-arrow');
-   [path,arrow].filter(Boolean).forEach(el=>{
-    const length=el.getTotalLength();
-    gsap.fromTo(el,{strokeDasharray:length,strokeDashoffset:length},{strokeDashoffset:0,ease:'none',scrollTrigger:{trigger:career,start:'top 78%',end:'bottom 58%',scrub:.8}});
-   });
-   gsap.fromTo(career.querySelectorAll('.career-growth-stops article'),{y:34,autoAlpha:.55},{y:0,autoAlpha:1,stagger:.18,duration:.8,ease:'power3.out',scrollTrigger:{trigger:career,start:'top 76%',once:true}});
+   const fill=career.querySelector('.career-growth-rail-fill');
+   const vertical=matchMedia('(max-width:767px)').matches;
+   if(fill)gsap.fromTo(fill,{scaleX:vertical?1:0,scaleY:vertical?0:1},{scaleX:1,scaleY:1,ease:'none',scrollTrigger:{trigger:career,start:'top 72%',end:'bottom 55%',scrub:.9,invalidateOnRefresh:true}});
+   gsap.fromTo(career.querySelectorAll('.career-growth-stops article'),{y:28,autoAlpha:.65},{y:0,autoAlpha:1,stagger:.2,duration:.8,ease:'power3.out',scrollTrigger:{trigger:career,start:'top 78%',once:true}});
   }
   document.querySelectorAll('.industry-card').forEach(el=>{
    el.addEventListener('click',()=>{
